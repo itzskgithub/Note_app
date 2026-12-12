@@ -10,7 +10,7 @@ const register = async (req, res) => {
             return res.status(401).json({success: false , message: "User already exists"})
         }
 
-        const hashedPassword = await bcrypt.hash(password, 12);
+        const hashedPassword = await bcrypt.hash(password, 6);
 
         const newUser = new User({
             name, email, password: hashedPassword
